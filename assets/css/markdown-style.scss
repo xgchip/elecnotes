@@ -1,0 +1,590 @@
+/* ------------------------------------
+ * Harmony Hues 主题 — Markdown 渲染样式
+ *
+ * @author    星语社长
+ * @link      https://biibii.cn
+ * @update    2024-7-6 18:00:04
+ * --------------------------------- */
+
+// ==========================================
+// 1. SCSS 配置 — 变量 / 混合宏 / 断点
+// ==========================================
+
+$base-size: 0.25rem;
+$base-margin: 1rem;
+$base-font-size: 1rem;
+$base-line-height: 1.7;
+$base-font-weight: 700;
+$border-base: 1px solid rgba(230, 230, 240, .75);
+
+// 标题公共样式
+@mixin heading-styles($size) {
+  position: relative;
+  margin-top: $base-margin - 0.25rem;
+  margin-bottom: $base-margin / 2;
+  font-size: $size * $base-font-size;
+  font-weight: $base-font-weight;
+  scroll-margin-top: 80px;
+}
+
+// 标题装饰元素
+@mixin heading-decoration($width, $height, $bottom: 0) {
+  &::after {
+    content: "";
+    position: absolute;
+    width: $width / 2.5;
+    height: $height / 2.5;
+    background-image: linear-gradient(145deg, var(--overlay-color-dark-4), var(--bg-color-main));
+    opacity: .6;
+    border-radius: var(--border-radius-circle);
+    z-index: -1;
+    bottom: $bottom;
+  }
+}
+
+// 响应式断点
+$breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+@mixin min-media-breakpoint($name) {
+  @media (min-width: map-get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin max-media-breakpoint($name) {
+  @media (max-width: map-get($breakpoints, $name) - 0.02) {
+    @content;
+  }
+}
+
+// ==========================================
+// 2. Markdown 正文基础排版
+// ==========================================
+
+.markdown-body {
+  word-break: break-all;
+
+  // ---------- 标题 h1 ~ h6 ----------
+  h1 {
+    @include heading-styles(1.375);
+    @include heading-decoration($base-size * 6, $base-size * 6);
+  }
+
+  h2 {
+    @include heading-styles(1.25);
+    @include heading-decoration($base-size * 5, $base-size * 5);
+  }
+
+  h3 {
+    @include heading-styles(1.125);
+    @include heading-decoration($base-size * 3, $base-size * 3, $base-size);
+  }
+
+  h4 {
+    @include heading-styles(1);
+  }
+
+  h5 {
+    @include heading-styles(0.875);
+  }
+
+  h6 {
+    @include heading-styles(0.75);
+  }
+
+  // ---------- 段落 ----------
+  p {
+    margin: 0;
+    font-size: $base-font-size;
+    line-height: $base-line-height;
+  }
+
+  // ---------- 链接 ----------
+  a:not([data-fancybox]):not([data-links]):not([data-cloud]) {
+    color: var(--color-primary);
+    padding: 0 0.15rem;
+    outline: 0;
+    text-decoration: underline dotted 0.2ex;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.5ex;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: linear-gradient(var(--color-primary-light-5), var(--color-primary-light-5)) no-repeat bottom / 100% 0;
+    transition: background .3s;
+
+    &:hover {
+      text-decoration: underline;
+      background-size: 100% 100%;
+    }
+  }
+
+  // ---------- 块级元素间距 ----------
+  blockquote,
+  details,
+  dl,
+  ol,
+  pre,
+  table,
+  ul {
+    margin-top: $base-size * 2;
+    margin-bottom: $base-size * 2;
+  }
+
+  // ---------- 列表 ul / ol ----------
+  ul,
+  ol {
+    padding-left: $base-size * 8;
+    line-height: $base-line-height;
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: $base-size * 4;
+    }
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  // ---------- 引用 blockquote ----------
+  blockquote {
+    position: relative;
+    padding: $base-size * 8;
+    line-height: 1.8;
+    text-indent: 0;
+    color: var(--font-color-main-transparent);
+    border: var(--border-solid-small);
+    border-radius: var(--border-radius-base);
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      position: absolute;
+      font-family: Arial, serif;
+      font-size: $base-font-size * 4;
+      font-weight: $base-font-weight;
+      color: var(--border-color-main);
+    }
+
+    &:before {
+      content: "\201C";
+      left: 1rem;
+      top: -1.5rem;
+    }
+
+    &:after {
+      content: "\201D";
+      right: 1rem;
+      bottom: -3rem;
+    }
+  }
+
+  // ---------- 分割线 ----------
+  hr {
+    border: 0;
+    padding: 0.15rem;
+    background: repeating-linear-gradient(135deg,
+        var(--border-color-main) 0px,
+        var(--font-color-main-transparent) 1px,
+        transparent 1px,
+        transparent 6px);
+  }
+
+  // ---------- 图片 ----------
+  img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    margin: auto;
+    margin-top: $base-size;
+    margin-bottom: $base-size;
+    border-radius: var(--border-radius-base);
+    object-fit: cover;
+    cursor: zoom-in;
+    cursor: -webkit-zoom-in;
+    border: var(--border-solid-small);
+
+    &.emoji-image {
+      display: inline-block;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      border: none;
+    }
+  }
+
+  // ---------- 视频 ----------
+  video {
+    width: unset;
+    max-width: 100%;
+    height: auto;
+    max-height: 35rem;
+    vertical-align: middle;
+    border-radius: var(--border-radius-medium);
+    margin: 0.25rem;
+  }
+
+  .video-box {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  // ---------- iframe ----------
+  iframe {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    border-radius: var(--border-radius-base);
+  }
+}
+
+// ==========================================
+// 3. 表格
+// ==========================================
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+
+  th,
+  td {
+    padding: $base-size * 2 $base-size * 4;
+    border-right: $border-base;
+    border-top: $border-base;
+    letter-spacing: 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr {
+    &:nth-child(odd) {
+      background-color: var(--overlay-color-light-1);
+    }
+
+    &:nth-child(even) {
+      background-color: var(--overlay-color-light-8);
+    }
+
+    &:last-child {
+      th:first-child {
+        border-left: $border-base;
+        border-top-left-radius: var(--border-radius-medium);
+      }
+
+      th:last-child {
+        border-top-right-radius: var(--border-radius-medium);
+      }
+
+      td {
+        border-bottom: $border-base;
+
+        &:first-child {
+          border-bottom-left-radius: var(--border-radius-medium);
+        }
+
+        &:last-child {
+          border-bottom-right-radius: var(--border-radius-medium);
+        }
+      }
+    }
+
+    th {
+      background-color: var(--font-color-main);
+      color: var(--bg-color-main);
+    }
+
+    td:first-child {
+      border-left: $border-base;
+    }
+  }
+}
+
+// ==========================================
+// 4. 代码块
+// ==========================================
+
+.markdown-body {
+
+  // 行内代码
+  code:not([class^="lang-"]):not([class^="language-"]) {
+    border-radius: 0.2rem;
+    background-color: var(--color-primary-light-4);
+    color: var(--color-primary);
+    font-size: $base-font-size;
+    padding: 0.15rem 0.3rem;
+    margin: 0 2px;
+  }
+
+  // 代码块容器（含标题栏 + 复制按钮）
+  .pre-container {
+    position: relative;
+    border: var(--border-solid-small);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+
+    .pre-header {
+      position: relative;
+      background-color: var(--bg-color-main);
+
+      .pre-icon::before {
+        display: inline-block;
+        content: '';
+        width: 12px;
+        height: 12px;
+        border-radius: var(--border-radius-circle);
+        background: #fc625d;
+        box-shadow: 20px 0 #fdbc40, 40px 0 #35cd4b;
+        z-index: 1;
+      }
+
+      .pre-copy {
+        font-size: 0.85rem;
+        background-color: transparent;
+      }
+    }
+
+    pre {
+      position: relative;
+      margin: 0;
+      border-radius: unset;
+      max-height: $base-size * 120;
+
+      &:not([class^="lang-"]):not([class^="language-"]) {
+        padding: 1rem;
+        background-color: #272b33;
+        color: #fff;
+      }
+
+      code {
+        font-size: $base-font-size;
+      }
+
+      &>code:not([class^="lang-"]):not([class^="language-"]) {
+        background-color: transparent;
+        color: unset;
+      }
+
+      &::-webkit-scrollbar {
+        width: 4px !important;
+        height: 4px !important;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 5. 短代码 — 公共样式
+// ==========================================
+
+.short-code-card {
+  position: relative;
+  gap: 1rem;
+  color: var(--font-color-main);
+  text-decoration: none;
+  width: 20rem;
+  max-width: 100%;
+  min-height: 4rem;
+  overflow: hidden;
+  margin: 1rem auto;
+  z-index: 1;
+  background: var(--gradient-45deg);
+  border-radius: var(--border-radius-medium);
+  box-shadow: var(--shadow-box-small);
+  border: var(--border-solid-small);
+
+  &:hover {
+    box-shadow: var(--shadow-inset-box);
+  }
+
+  img,
+  svg {
+    width: 4rem;
+    height: 4rem;
+    margin: 0;
+    box-shadow: var(--shadow-nav);
+  }
+}
+
+// ==========================================
+// 6. 短代码 — Hint 提示框
+// ==========================================
+
+.hint-content {
+  --hint-color: var(--success);
+  --hint-bg: #e1efe5;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  color: var(--hint-color);
+  border: 1px solid var(--hint-bg);
+  border-radius: var(--border-radius-base);
+  background-color: var(--hint-bg);
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+  margin: 0.5rem 0;
+
+  .iconfont {
+    line-height: 2;
+    color: var(--hint-color);
+    vertical-align: middle;
+  }
+
+  &.hint-info {
+    --hint-color: var(--font-color-main);
+    --hint-bg: #eee;
+  }
+
+  &.hint-warning {
+    --hint-color: var(--warning);
+    --hint-bg: #fff7dc;
+  }
+
+  &.hint-danger {
+    --hint-color: var(--red);
+    --hint-bg: #ffeaec;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// ==========================================
+// 7. 短代码 — 链接卡片
+// ==========================================
+
+.to-links-content {
+  position: relative;
+
+  a {
+    .to-links-text span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
+    }
+
+    .to-links-url,
+    .icon-lianjie {
+      color: var(--font-color-muted);
+    }
+  }
+}
+
+// ==========================================
+// 8. 短代码 — 网盘下载
+// ==========================================
+
+.cloud-download-box {
+  position: relative;
+
+  .cloud-download-icon {
+    flex-shrink: 0;
+    background-color: var(--bg-color-main);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+  }
+
+  .cloud-download-info {
+    width: 100%;
+
+    .cloud-download-title a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
+    }
+
+    .cloud-download-password {
+      display: inline-block;
+      color: var(--font-color-main-light);
+    }
+
+    .cloud-download-btn {
+      span {
+        color: var(--font-color-main-transparent);
+        font-size: 0.8rem;
+      }
+
+      a {
+        background-color: var(--bg-color-primary);
+        border-radius: var(--border-radius-medium);
+      }
+    }
+  }
+}
+
+// ==========================================
+// 9. 短代码 — 折叠框
+// ==========================================
+
+.fold-container {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-solid-small);
+  background: var(--gradient-45deg);
+  border-radius: var(--border-radius-medium);
+
+  .fold-header {
+    cursor: pointer;
+    user-select: none;
+    background: var(--widget-bg-gradient);
+
+    &::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+      float: right;
+    }
+  }
+
+  &[open] .fold-header::after {
+    content: "-";
+  }
+}
+
+// ==========================================
+// 10. 短代码 — 宫格图片
+// ==========================================
+
+.grid-img-container {
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+
+    @include max-media-breakpoint('md') {
+      max-height: 300px;
+    }
+  }
+
+  &+br,
+  br {
+    display: none;
+  }
+}
