@@ -3,7 +3,7 @@ $first = $this->_currentPage <= 1;
 $featured = enLinks($this->options->elecnotesFeatured);
 $tools = enLinks($this->options->elecnotesTools);
 ?>
-<div class="en-home">
+<div class="en-home"><div class="en-columns"><div class="en-primary">
   <?php if ($first): ?>
   <section class="en-intro" aria-labelledby="en-title">
     <div><span class="en-eyebrow">ELECTRONICS · HARDWARE · EMBEDDED</span>
@@ -38,10 +38,10 @@ $tools = enLinks($this->options->elecnotesTools);
   <?php foreach ($featured as $item): ?><a href="<?php echo enEscape($item['url']); ?>"><h3><?php echo enEscape($item['title']); ?><span aria-hidden="true">↗</span></h3><p><?php echo enEscape($item['description']); ?></p></a><?php endforeach; ?>
   </div></section>
   <?php endif; endif; ?>
-  <div class="en-columns">
+
     <section class="en-latest" aria-labelledby="en-latest-title"><div class="en-section-head"><h2 id="en-latest-title"><?php echo $first ? '最新文章' : '更多文章'; ?></h2><span>持续记录，持续更新</span></div><?php $this->need('components/post-list.php'); ?></section>
-    <aside class="en-sidebar" aria-label="关于与推荐">
-      <section class="en-about"><span class="en-eyebrow">BEHIND THE NOTES</span><h2>关于博主</h2><p><?php echo enEscape($this->options->blogmeabout ?: $this->options->description); ?></p><a href="<?php $this->options->feedUrl(); ?>">订阅更新 RSS ↗</a></section>
+    </div><aside class="en-sidebar" aria-label="关于与推荐">
+      <section class="en-about"><h2>关于博主</h2><p><?php echo enEscape($this->options->blogmeabout ?: $this->options->description); ?></p><a href="<?php $this->options->feedUrl(); ?>">订阅更新 RSS ↗</a></section>
       <?php if ($tools): ?><section class="en-tools"><h2>工具与资源</h2><?php foreach ($tools as $item): ?><a href="<?php echo enEscape($item['url']); ?>"><h3><?php echo enEscape($item['title']); ?> <span aria-hidden="true">↗</span></h3><p><?php echo enEscape($item['description']); ?></p></a><?php endforeach; ?></section><?php endif; ?>
       <?php $this->need('components/widgets/widget-hotposts.php'); ?>
       <?php if (in_array('ShowSidebarYiyan', (array) $this->options->sidebarBlock, true)) $this->need('components/widgets/widget-yiyan.php'); ?>

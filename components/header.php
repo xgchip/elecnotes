@@ -93,15 +93,16 @@ if (! defined('__TYPECHO_ROOT_DIR__')) {
     <script type="text/javascript" src="<?php getAssets('assets/lib/swiper3/swiper-3.4.2.jquery.min.js'); ?>"></script>
   <?php endif; ?>
   <link rel="stylesheet" href="<?php getAssets('assets/css/reading.css'); ?>">
-  <link rel="stylesheet" href="<?php getAssets('assets/css/elecnotes.css'); ?>">
+
   <!-- 自定义style -->
   <style>
     <?php $this->options->customStyle();
     ?>
   </style>
+  <link rel="stylesheet" href="<?php getAssets('assets/css/elecnotes.css'); ?>">
   <?php $this->options->customHeadEnd(); ?>
 </head>
 
-<body class="<?php echo ($this->is('post') ? 'hh-reading-page ' : '') . (elecnotesPortal($this) ? 'en-portal' : 'en-classic'); ?>">
+<body class="en-theme <?php echo ($this->is('post') ? 'hh-reading-page ' : '') . (elecnotesPortal($this) ? 'en-portal' : 'en-classic'); ?>">
   <?php $this->need('components/navbar.php'); ?>
   <div class="nav-fixed"></div>

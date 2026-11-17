@@ -24,6 +24,7 @@ if (! defined('__TYPECHO_ROOT_DIR__')) {
         <?php endif; ?>
       </a>
     </div>
+    <p class="en-masthead-description"><?php echo enEscape($this->options->description); ?></p>
     <nav class="d-none d-md-block nav-inner">
       <ul class="d-flex flex-column flex-md-row nav-menu m-0">
         <?php if ((string) $this->options->navigationMode !== 'custom'): ?>
