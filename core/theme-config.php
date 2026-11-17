@@ -58,7 +58,7 @@ function themeConfig($form)
     $favicon = new Typecho_Widget_Helper_Form_Element_Text(
         'favicon',
         NULL,
-        getAssets('assets/images/moluread-icon.svg', false),
+        getAssets('assets/images/elecnotes-icon.svg', false),
         'favicon地址（必填）',
         '介绍：一般为http://www.yourblog.com/image.png,支持 https:// 或 //,留空则不设置favicon'
     );
@@ -70,7 +70,7 @@ function themeConfig($form)
     $logoUrl = new Typecho_Widget_Helper_Form_Element_Text(
         'logoUrl',
         NULL,
-        getAssets('assets/images/moluread-logo.svg', false),
+        getAssets('assets/images/elecnotes-logo.svg', false),
         '站点日间模式的LOGO地址（必填）',
         '介绍：在这里填入一个日间模式的LOGO图片URL地址'
     );
