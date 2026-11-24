@@ -41,7 +41,7 @@ function themeConfig($form)
     // elecnotes: use native Typecho settings so saving survives reinstalling the theme.
     $enSettings = array(
         new Typecho_Widget_Helper_Form_Element_Select('elecnotesHomeMode', array('portal'=>'资料导航首页', 'cards'=>'经典卡片首页'), 'portal', '首页模式', '两种模式共用文章、菜单、排除分类和每页数量；不改变文章链接。'),
-        new Typecho_Widget_Helper_Form_Element_Text('elecnotesIntro', NULL, '观察技术，也观察做技术的人。', '首页导语', '纯文本显示，不接受 HTML。'),
+        new Typecho_Widget_Helper_Form_Element_Text('elecnotesIntro', NULL, '观察技术，也观察做技术的人。', '页眉右上角导语', '显示在 Logo 右侧；纯文本显示，不接受 HTML。'),
         new Typecho_Widget_Helper_Form_Element_Text('elecnotesTopics', NULL, '', '首页专题分类 ID', '逗号分隔，按填写顺序展示；留空自动展示非空分类，最多 8 个。排除分类不会出现在专题中。'),
         new Typecho_Widget_Helper_Form_Element_Textarea('elecnotesFeatured', NULL, '', '精选教程', '每行：标题|一句话介绍|链接。最多 4 条，支持 HTTPS 和站内相对地址；留空不显示。'),
         new Typecho_Widget_Helper_Form_Element_Textarea('elecnotesTools', NULL, '', '工具与资源', '每行：标题|一句话介绍|链接。最多 4 条；留空不显示。'),

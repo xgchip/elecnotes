@@ -38,3 +38,10 @@ html[data-theme=dark] .en-theme .yiyan-date{background:#444!important}html[data-
 .en-theme .post-list,.en-theme .pagination,.en-theme .card,.en-theme .breadcrumb,.en-theme .hh-widget{animation:none!important;-webkit-animation:none!important;opacity:1!important;transform:none!important}
 @media(min-width:768px) and (max-width:1000px){.en-theme .navbar-box{width:calc(100% - 40px)!important}}
 @media(max-width:767px){.en-theme .navbar-box{width:calc(100% - 32px)!important}}
+/* 1.1.1: compact home search; masthead owns the configurable introduction. */
+.en-intro .en-search{margin-top:0}
+/* The inherited menu moved text offscreen and painted a text-shadow copy.
+   Flat menus do not use that effect: keep each link in its actual position. */
+.en-theme .sub-menu li>a,.en-theme .sub-menu li:hover>a{transform:none!important;transition:none!important;text-shadow:none!important}
+.en-theme .nav-item:focus-within>.sub-menu{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+@media(max-width:767px){.en-masthead-description{display:block;position:static;max-width:100%;width:100%;margin:0 0 14px;font-size:12px;line-height:1.7;text-align:left}}

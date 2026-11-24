@@ -11,3 +11,7 @@
 ## 1.1 视觉规范
 
 用户要求不只借鉴布局，线条、颜色和整体风格也向 Electronics Notes 对齐。2026-11-17 浏览器读取参考页 computed style：正文 #333、链接 #005555，导航上边线 2px solid #333；侧栏标题背景 #f0f0f0；主栏 620px、侧栏内容 300px。新 CSS 置于站点原有自定义样式之后，覆盖继承的霓虹、阴影、圆角与淡入。保留站点 Logo、文章和配置，不复制参考站的品牌、广告或源代码。
+
+## 1.1.1 页眉与菜单
+
+首页不再重复站名和介绍框，elecnotesIntro 保持原字段，统一在页眉右上角渲染，手机为 Logo 下方导语。旧 sub-menu li>a 使用 translateY(-30px) + text-shadow 复制文字，新皮肤去掉阴影后必须同步取消 transform，否则菜单空白直到单项 hover。覆盖取消 transform/transition，并用 focus-within 提供键盘展开。
