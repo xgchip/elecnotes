@@ -11,7 +11,7 @@ if (! defined('__TYPECHO_ROOT_DIR__')) {
   exit;
 }
 ?>
-<?php if (! empty($this->options->sidebarBlock) && in_array('ShowHotPosts', $this->options->sidebarBlock)): ?>
+<?php if (!empty($enPortalWidgetEnabled) || (! empty($this->options->sidebarBlock) && in_array('ShowHotPosts', $this->options->sidebarBlock))): ?>
   <?php
   if (! function_exists('getHotPostsCid')) {
     function getHotPostsCid($limit = 10)

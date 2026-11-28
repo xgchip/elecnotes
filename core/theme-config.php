@@ -363,6 +363,29 @@ function themeConfig($form)
     $contentCSP->setAttribute('data-hhc', 'safe');
     $contentCSP->setAttribute('data-hhc-mono', '1');
 
+    // Portal controls are independent of classic/read-page sidebarBlock options.
+    $portalOrder = new Typecho_Widget_Helper_Form_Element_Text(
+        'elecnotesSidebarOrder', NULL, implode(',', array_keys(enPortalSidebarDefinitions())),
+        '资料首页侧栏排序', '拖动调整顺序，或使用上下按钮；每个栏目的显示开关在下方分别设置，保存后生效。只影响资料首页及其分页。'
+    );
+    $form->addInput($portalOrder);
+    $portalOrder->setAttribute('class', 'setting-content my-3');
+    $portalOrder->setAttribute('data-hhc', 'home');
+    foreach (enPortalSidebarDefinitions() as $key => $module) {
+        $defaultVisible = '1';
+        if ($key === 'hot' || $key === 'yiyan') {
+            $legacyKey = $key === 'hot' ? 'ShowHotPosts' : 'ShowSidebarYiyan';
+            $defaultVisible = in_array($legacyKey, (array) Helper::options()->sidebarBlock, true) ? '1' : '0';
+        }
+        $toggle = new Typecho_Widget_Helper_Form_Element_Select(
+            $module['field'], array('1'=>'显示', '0'=>'隐藏'), $defaultVisible,
+            '资料首页侧栏 · ' . $module['label'], '独立控制该栏目；隐藏后保留原内容与排序。'
+        );
+        $form->addInput($toggle);
+        $toggle->setAttribute('class', 'setting-content my-3');
+        $toggle->setAttribute('data-hhc', 'home');
+    }
+
     // 侧边栏设置
     $sidebarBlock = new Typecho_Widget_Helper_Form_Element_Checkbox(
         'sidebarBlock',

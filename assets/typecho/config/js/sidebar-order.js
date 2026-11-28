@@ -1,8 +1,7 @@
 /* MoluRead sidebar ordering. Native Typecho input remains the saved value. */
 (function(){'use strict';
-function init(){
- const input=document.querySelector('input[name="sidebarOrder"]');if(!input||input.dataset.sorted)return;input.dataset.sorted='1';
- const names={ShowAboutMe:'博主信息',ShowSidebarYiyan:'一言',ShowHotPosts:'热门文章',ShowSidebarComments:'最新评论',ShowBlogSignage:'博客路牌',ShowDevilEyes:'恶魔之眼',ShowTags:'标签'};
+function enhance(input,names){
+ if(!input||input.dataset.sorted)return;input.dataset.sorted='1';
  const keys=[...new Set(input.value.split(',').map(s=>s.trim()).concat(Object.keys(names)))].filter(k=>names[k]);
  const list=document.createElement('ol');list.className='mlr-sidebar-sort';list.setAttribute('aria-label','侧边栏模块顺序');
  const status=document.createElement('p');status.className='mlr-sort-status';status.setAttribute('aria-live','polite');
@@ -18,6 +17,10 @@ function init(){
  row.addEventListener('drop',event=>{event.preventDefault();sync()});row.addEventListener('dragend',()=>{row.classList.remove('is-dragging');dragged=null;sync()});list.appendChild(row)});
  // DOM order must not depend on the checked/unchecked state.
  sync();
+}
+function init(){
+ enhance(document.querySelector('input[name="sidebarOrder"]'),{ShowAboutMe:'博主信息',ShowSidebarYiyan:'一言',ShowHotPosts:'热门文章',ShowSidebarComments:'最新评论',ShowBlogSignage:'博客路牌',ShowDevilEyes:'恶魔之眼',ShowTags:'标签'});
+ enhance(document.querySelector('input[name="elecnotesSidebarOrder"]'),{search:'站内搜索',topics:'按主题查阅',featured:'值得反复查阅',about:'关于博主',tools:'工具与资源',hot:'热门文章',yiyan:'一言'});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -11,7 +11,7 @@ if (! defined('__TYPECHO_ROOT_DIR__')) {
     exit;
 }
 ?>
-<?php if (! empty($this->options->sidebarBlock) && in_array('ShowSidebarYiyan', $this->options->sidebarBlock) && ! $this->is('post')): ?>
+<?php if ((!empty($enPortalWidgetEnabled) || (! empty($this->options->sidebarBlock) && in_array('ShowSidebarYiyan', $this->options->sidebarBlock))) && ! $this->is('post')): ?>
     <?php
     if (! function_exists('getYiyan')) {
         function getYiyan()

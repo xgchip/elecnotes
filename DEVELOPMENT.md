@@ -19,3 +19,9 @@
 ## 1.2 首页阅读顺序
 
 用户要求访客进来首先看到最新内容。资料首页的 en-primary 首元素为 en-latest；搜索、en-topics 和 en-featured 都位于 en-sidebar。分类目录展示名称与计数，精选展示标题与短介绍。手机 DOM 顺序保持主栏在前、侧栏在后；分页仍保留资料入口。经典模式不改。
+
+## 1.3 资料侧栏配置
+
+core/elecnotes.php 中 enPortalSidebarDefinitions 定义栏目白名单、原生 Select 开关字段和模板文件，enPortalSidebarModules 合并排序、过滤未知/隐藏/空内容。components/portal-sidebar.php 只从白名单渲染。新增 portal-* 小组件复用旧内容，不改站点数据库结构。
+
+后台 elecnotesSidebarOrder 为 Text 原生保存字段，sidebar-order.js 增强为拖动/上下排序；七个独立 Select 保存 1/0，全部关闭无空值歧义。新开关不改变 sidebarBlock，原经典/文章侧栏不受影响。热门/一言组件的本地 enPortalWidgetEnabled 参数只在受控资料组件渲染时启用。
