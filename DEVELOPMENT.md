@@ -15,3 +15,7 @@
 ## 1.1.1 页眉与菜单
 
 首页不再重复站名和介绍框，elecnotesIntro 保持原字段，统一在页眉右上角渲染，手机为 Logo 下方导语。旧 sub-menu li>a 使用 translateY(-30px) + text-shadow 复制文字，新皮肤去掉阴影后必须同步取消 transform，否则菜单空白直到单项 hover。覆盖取消 transform/transition，并用 focus-within 提供键盘展开。
+
+## 1.2 首页阅读顺序
+
+用户要求访客进来首先看到最新内容。资料首页的 en-primary 首元素为 en-latest；搜索、en-topics 和 en-featured 都位于 en-sidebar。分类目录展示名称与计数，精选展示标题与短介绍。手机 DOM 顺序保持主栏在前、侧栏在后；分页仍保留资料入口。经典模式不改。

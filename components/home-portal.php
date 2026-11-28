@@ -4,14 +4,19 @@ $featured = enLinks($this->options->elecnotesFeatured);
 $tools = enLinks($this->options->elecnotesTools);
 ?>
 <div class="en-home"><div class="en-columns"><div class="en-primary">
-  <?php if ($first): ?>
+
+
+    <section class="en-latest" aria-labelledby="en-latest-title"><div class="en-section-head"><h2 id="en-latest-title"><?php echo $first ? '最新文章' : '更多文章'; ?></h2><span>持续记录，持续更新</span></div><?php $this->need('components/post-list.php'); ?></section>
+    <?php if ($first && (string) $this->options->elecnotesBanner === '1') $this->need('components/widgets/widget-swiper.php'); ?>
+    </div><aside class="en-sidebar" aria-label="关于与推荐">
+
   <section class="en-intro" aria-label="站内搜索">
     <form class="en-search" method="get" action="<?php $this->options->siteUrl(); ?>" role="search">
       <label for="en-search">查找电路、器件与工程实践</label>
       <div><input id="en-search" type="search" name="s" placeholder="搜索你遇到的技术问题" required><button type="submit">搜索 <span aria-hidden="true">↗</span></button></div>
     </form>
   </section>
-  <?php if ((string) $this->options->elecnotesBanner === '1') $this->need('components/widgets/widget-swiper.php'); ?>
+
   <section class="en-topics" aria-labelledby="en-topic-title">
     <div class="en-section-head"><h2 id="en-topic-title">按主题查阅</h2><span>从一个问题，找到一组答案</span></div>
     <div class="en-topic-grid">
@@ -33,10 +38,7 @@ $tools = enLinks($this->options->elecnotesTools);
   <section class="en-featured"><div class="en-section-head"><h2>值得反复查阅</h2><span>精选教程 · 工程笔记</span></div><div class="en-featured-grid">
   <?php foreach ($featured as $item): ?><a href="<?php echo enEscape($item['url']); ?>"><h3><?php echo enEscape($item['title']); ?><span aria-hidden="true">↗</span></h3><p><?php echo enEscape($item['description']); ?></p></a><?php endforeach; ?>
   </div></section>
-  <?php endif; endif; ?>
-
-    <section class="en-latest" aria-labelledby="en-latest-title"><div class="en-section-head"><h2 id="en-latest-title"><?php echo $first ? '最新文章' : '更多文章'; ?></h2><span>持续记录，持续更新</span></div><?php $this->need('components/post-list.php'); ?></section>
-    </div><aside class="en-sidebar" aria-label="关于与推荐">
+  <?php endif; ?>
       <section class="en-about"><h2>关于博主</h2><p><?php echo enEscape($this->options->blogmeabout ?: $this->options->description); ?></p><a href="<?php $this->options->feedUrl(); ?>">订阅更新 RSS ↗</a></section>
       <?php if ($tools): ?><section class="en-tools"><h2>工具与资源</h2><?php foreach ($tools as $item): ?><a href="<?php echo enEscape($item['url']); ?>"><h3><?php echo enEscape($item['title']); ?> <span aria-hidden="true">↗</span></h3><p><?php echo enEscape($item['description']); ?></p></a><?php endforeach; ?></section><?php endif; ?>
       <?php $this->need('components/widgets/widget-hotposts.php'); ?>
